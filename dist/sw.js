@@ -15,6 +15,7 @@ const PRECACHE = [
   './servicos.html',
   './servicos-interativo.css',
   './servicos-interativo.js',
+  './assets/servicos-valores-aprovado.png',
   './compartilhar.html',
   './galeria-v2.html',
   './protese-v2.html',
