@@ -1,6 +1,7 @@
 body[data-page="catalogo"]{margin:0!important;background:#080909}
 body[data-page="catalogo"].v2-dock-on{padding-bottom:0!important}
 body[data-page="catalogo"].v2-dock-on.service-detail-open{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))!important}
+body[data-page="catalogo"].v2-dock-on.service-hair-open{padding-bottom:0!important}
 body[data-page="catalogo"] .site-head,body[data-page="catalogo"] .v2-preview-banner{display:none!important}
 .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .service-page{width:100%;max-width:none;margin:0;padding:0}
@@ -19,6 +20,15 @@ body[data-page="catalogo"] .site-head,body[data-page="catalogo"] .v2-preview-ban
 .service-art-beard{top:48.5%;height:13.7%}
 .service-art-relax{top:63.0%;height:12.9%}
 .service-art-combos{top:76.7%;height:14.3%}
+.service-hair-art{position:relative;width:100%;max-width:1024px;margin:0 auto;line-height:0;isolation:isolate}
+.service-hair-art[hidden]{display:none!important}
+.service-hair-art::before{position:absolute;z-index:-1;inset:-16px;content:"";background:url("/assets/cabelo-valores-aprovado.png") center/cover no-repeat;filter:blur(18px) brightness(.28);transform:scale(1.04)}
+.service-hair-art>img{display:block;width:100%;height:auto}
+.service-hair-hit{position:absolute;padding:0;border:0;border-radius:10px;background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:#f0c85a55}
+.service-hair-hit:focus-visible{outline:3px solid #fff0a8;outline-offset:-3px;box-shadow:inset 0 0 15px #eab53977}
+.service-hair-hit:active{background:#f3c54420;box-shadow:inset 0 0 17px #ffe08b77}
+.service-hair-back-hit{left:1.2%;top:1.1%;width:20%;height:4.8%}
+.service-hair-menu-hit{right:.8%;top:1.1%;width:8.8%;height:4.8%}
 .service-detail{max-width:1000px;margin:0 auto;padding:22px clamp(12px,3vw,30px)}
 .service-detail[hidden]{display:none!important}
 .service-back{min-height:44px;padding:0 15px;border:1px solid #bd9144;border-radius:12px;background:#11100d;color:#f3d681;font:700 13px "DM Sans",sans-serif;cursor:pointer}
@@ -35,5 +45,5 @@ body[data-page="catalogo"] .site-head,body[data-page="catalogo"] .v2-preview-ban
 .service-empty{padding:18px;border:1px solid #745b2e;border-radius:12px;color:#e8d8b9}
 .service-footer{padding:8px 12px 22px;color:#a89369;text-align:center;font:700 9px "DM Sans",sans-serif;letter-spacing:.2em}.service-footer span{color:#efbd41;margin:0 6px}
 @media(max-width:600px) and (orientation:portrait){.service-stage{height:calc(100vh - 66px - env(safe-area-inset-bottom,0px));height:calc(100dvh - 66px - env(safe-area-inset-bottom,0px));justify-content:flex-start}.service-art{height:100%}.service-art>img{width:100%;height:100%;object-fit:fill}.service-art-hit{left:2.4%;width:95.2%}}
-@media(max-width:600px){.service-detail{padding:17px 12px}.service-list{grid-template-columns:1fr}.service-item{min-height:112px}.service-item img{min-height:112px;width:34%}.service-item-copy{padding:11px}.service-item-copy strong{font-size:17px}.service-item-price{font-size:18px}}
+@media(max-width:600px){.service-hair-art{min-height:calc(100vh - 66px - env(safe-area-inset-bottom,0px));min-height:calc(100dvh - 66px - env(safe-area-inset-bottom,0px))}.service-hair-art>img{width:100%;height:auto}.service-detail{padding:17px 12px}.service-list{grid-template-columns:1fr}.service-item{min-height:112px}.service-item img{min-height:112px;width:34%}.service-item-copy{padding:11px}.service-item-copy strong{font-size:17px}.service-item-price{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.service-back{scroll-behavior:auto}}
