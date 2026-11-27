@@ -12,6 +12,7 @@
   const node = (tag, className, text) => { const el = document.createElement(tag); if (className) el.className = className; if (text != null) el.textContent = text; return el; };
   let services = [];
   let offline = false;
+  let localFallback = false;
   const categorize = item => {
     const category = normalize(item.category || item.categoria);
     const name = normalize(item.name || item.nome);
@@ -28,7 +29,7 @@
     $('service-detail').hidden = false;
     $('service-detail-title').textContent = group.title;
     const items = services.filter(item => categorize(item) === id);
-    $('service-status').textContent = offline ? 'Catálogo salvo para consulta offline.' : `${items.length} ${items.length === 1 ? 'serviço disponível' : 'serviços disponíveis'}`;
+    $('service-status').textContent = offline ? 'Exibindo catálogo salvo offline.' : localFallback ? 'Exibindo cópia local; sincronização online indisponível.' : `${items.length} ${items.length === 1 ? 'serviço disponível' : 'serviços disponíveis'}`;
     $('service-empty').hidden = items.length !== 0;
     const list = $('service-list');
     list.replaceChildren();
@@ -59,7 +60,7 @@
       const payload = await response.json();
       services = Array.isArray(payload.services) ? payload.services.filter(item => item.active !== false) : [];
     } catch {
-      offline = true;
+      localFallback = true;
       const response = await fetch('/catalogo-servicos.json');
       if (!response.ok) throw new Error('Catálogo indisponível.');
       services = (await response.json()).filter(item => item.active !== false);
@@ -68,8 +69,10 @@
     if (categories[requested]) showCategory(requested);
     else $('service-status').textContent = 'Consulte a lista atualizada pelo catálogo oficial.';
   }
+  document.querySelectorAll('.v2-more-dialog a').forEach(link => { if (/serviços e valores/i.test(link.textContent)) link.href = '/servicos'; });
   document.querySelectorAll('[data-service-category]').forEach(button => button.addEventListener('click',() => showCategory(button.dataset.serviceCategory)));
   $('service-back').addEventListener('click',showCategories);
   window.addEventListener('popstate',() => { const selected = new URLSearchParams(location.search).get('categoria'); categories[selected] ? showCategory(selected) : showCategories(); });
   load().catch(() => { $('service-status').textContent = 'Não foi possível carregar os serviços agora.'; });
 })();
+
