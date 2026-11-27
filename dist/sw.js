@@ -1,7 +1,7 @@
 const CACHE_PREFIX = 'aroldo-barber-';
-const CACHE_NAME = `${CACHE_PREFIX}v124-catalogo-original`;
-const MEDIA_CACHE = `${CACHE_PREFIX}v124-catalogo-original-media`;
-const DATA_CACHE = `${CACHE_PREFIX}v124-catalogo-original-public-data`;
+const CACHE_NAME = `${CACHE_PREFIX}v125-servicos-interativo`;
+const MEDIA_CACHE = `${CACHE_PREFIX}v125-servicos-interativo-media`;
+const DATA_CACHE = `${CACHE_PREFIX}v125-servicos-interativo-public-data`;
 const MAX_MEDIA_ENTRIES = 48;
 const APP_SHELL = './index.html';
 const PRECACHE = [
@@ -12,6 +12,9 @@ const PRECACHE = [
   './aroldo-home.js',
   './commercial-public.js',
   './catalogo.html',
+  './servicos.html',
+  './servicos-interativo.css',
+  './servicos-interativo.js',
   './compartilhar.html',
   './galeria-v2.html',
   './protese-v2.html',
@@ -131,7 +134,7 @@ self.addEventListener('fetch', event => {
         }
         return response;
       } catch {
-        return (await caches.match(request, { ignoreSearch: true })) || (url.pathname === '/cortes' ? await caches.match('./cortes.html') : null) || (await caches.match(APP_SHELL));
+        return (await caches.match(request, { ignoreSearch: true })) || (url.pathname === '/cortes' ? await caches.match('./cortes.html') : url.pathname === '/servicos' ? await caches.match('./servicos.html') : null) || (await caches.match(APP_SHELL));
       }
     })());
     return;
@@ -155,4 +158,3 @@ self.addEventListener('fetch', event => {
     }
   })());
 });
-

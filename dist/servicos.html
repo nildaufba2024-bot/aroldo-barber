@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080909">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Aroldo Barber">
+  <meta name="description" content="Conheça os serviços e valores do Aroldo Barber.">
+  <title>Serviços e valores · Aroldo Barber</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/v2.css">
+  <link rel="stylesheet" href="/v2-nav.css">
+  <link rel="stylesheet" href="/servicos-interativo.css">
+  <script src="/v2.js" defer></script>
+  <script src="/commercial-public.js" defer></script>
+  <script src="/servicos-interativo.js" defer></script>
+</head>
+<body data-page="catalogo">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-head">
+    <a class="brand" href="/" aria-label="Aroldo Barber, início"><img src="/assets/aroldo-logo-fachada.webp" alt="Aroldo Barber"></a>
+    <nav class="desktop-nav" aria-label="Navegação principal"><a href="/">Início</a><a href="/cortes">Catálogo de cortes</a><a href="/servicos" aria-current="page">Serviços e valores</a><a href="/protese-capilar">Prótese capilar</a><a href="/galeria">Galeria</a><a href="/compartilhar.html">Compartilhar</a></nav>
+    <a class="head-cta" href="https://wa.me/5511948446801" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+  </header>
+  <main id="conteudo" class="service-page">
+    <section class="service-intro" aria-labelledby="service-title">
+      <img src="/assets/aroldo-logo-oficial.webp" alt="Logomarca oficial do Aroldo Barber" class="service-logo" width="1536" height="1024">
+      <p class="service-kicker">QUALIDADE <i>•</i> ESTILO <i>•</i> CUIDADO PARA O SEU VISUAL</p>
+      <h1 id="service-title"><span>SERVIÇOS E</span> <em>VALORES</em></h1>
+      <p class="service-lead">Conheça nossos serviços e preços</p>
+    </section>
+    <section id="service-categories" class="service-categories" aria-label="Categorias de serviços">
+      <button class="service-category service-category-hair" type="button" data-service-category="cabelo" aria-label="Abrir categoria Cabelo: cortes e tratamentos">
+        <img src="/assets/corte-perfil-instagram.jpg" alt="Corte masculino realizado na barbearia" loading="eager">
+        <span class="category-tool" aria-hidden="true">✂</span><span class="category-copy"><strong>CABELO</strong><small>CORTES E TRATAMENTOS</small></span><span class="category-arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="service-category service-category-beard" type="button" data-service-category="barba" aria-label="Abrir categoria Barba: cuidados e estilo">
+        <img src="/assets/destaque-barbas-02.jpg" alt="Serviço de barba do Aroldo Barber" loading="lazy">
+        <span class="category-tool" aria-hidden="true">♛</span><span class="category-copy"><strong>BARBA</strong><small>CUIDADOS E ESTILO</small></span><span class="category-arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="service-category service-category-relax" type="button" data-service-category="desondulacao" aria-label="Abrir categoria Desondulação: realce o seu estilo">
+        <img src="/assets/desondulacao-instagram.jpg" alt="Tratamento capilar de desondulação" loading="lazy">
+        <span class="category-tool" aria-hidden="true">✦</span><span class="category-copy"><strong>DESONDULAÇÃO</strong><small>REALCE O SEU ESTILO</small></span><span class="category-arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="service-category service-category-combos" type="button" data-service-category="combos" aria-label="Abrir categoria Combos: mais estilo por um valor especial">
+        <img src="/assets/corte-classico-instagram.jpg" alt="Corte e barba em combinação de serviços" loading="lazy">
+        <span class="category-tool" aria-hidden="true">♛</span><span class="category-copy"><strong>COMBOS</strong><small>MAIS ESTILO POR UM VALOR ESPECIAL</small></span><span class="category-arrow" aria-hidden="true">→</span>
+      </button>
+    </section>
+    <section id="service-detail" class="service-detail" aria-labelledby="service-detail-title" hidden>
+      <button id="service-back" class="service-back" type="button">← Voltar às categorias</button>
+      <p class="service-detail-kicker">CATÁLOGO DE SERVIÇOS</p>
+      <h2 id="service-detail-title"></h2>
+      <p id="service-status" class="service-status" role="status" aria-live="polite"></p>
+      <div id="service-list" class="service-list"></div>
+      <p id="service-empty" class="service-empty" hidden>Nenhum serviço ativo nesta categoria.</p>
+    </section>
+    <section class="service-assurance" aria-label="Padrão Aroldo Barber">
+      <div><span aria-hidden="true">◇</span><small>PROFISSIONAL<br>QUALIFICADO</small></div>
+      <div><span aria-hidden="true">✓</span><small>PRODUTOS DE<br>QUALIDADE</small></div>
+      <div><span aria-hidden="true">♛</span><small>ESTILO E<br>PERSONALIDADE</small></div>
+      <div><span aria-hidden="true">◷</span><small>ATENDIMENTO<br>ESPECIALIZADO</small></div>
+    </section>
+  </main>
+  <footer class="service-footer">AROLDO BARBER <span>·</span> RIBEIRA DO POMBAL</footer>
+</body>
+</html>

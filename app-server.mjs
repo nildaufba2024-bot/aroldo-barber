@@ -245,7 +245,7 @@ export function createServer(dbPath = process.env.AROLDO_DB_PATH || resolve('dat
       }
       if (path === '/agendamento' || path.startsWith('/routes/')) { response.writeHead(404).end(); return; }
       if (path === '/servicos-precos') { response.writeHead(302, { Location: '/catalogo.html?tipo=servicos' }).end(); return; }
-      const screens = { '/cortes':'/cortes.html', '/protese-capilar':'/protese-v2.html', '/galeria':'/galeria-v2.html', '/contato':'/local-v2.html', '/local':'/local-v2.html' };
+      const screens = { '/servicos':'/servicos.html', '/cortes':'/cortes.html', '/protese-capilar':'/protese-v2.html', '/galeria':'/galeria-v2.html', '/contato':'/local-v2.html', '/local':'/local-v2.html' };
       const screenPath = screens[path] || (path === '/painel' ? '/painel.html' : path);
       const file = resolve(root, '.' + decodeURIComponent(screenPath.replace(/\/$/, '/index.html')));
       if (file !== root && !file.startsWith(root + sep)) { response.writeHead(403).end(); return; }

@@ -15,6 +15,7 @@
     { "source": "/api/panel/(.*)", "destination": "/api/index?aroldo_path=api/panel/$1" },
     { "source": "/api/admin/(.*)", "destination": "/api/index?aroldo_path=api/admin/$1" },
     { "source": "/media/(.*)", "destination": "/api/index?aroldo_path=media/$1" },
+    { "source": "/servicos", "destination": "/servicos.html" },
     { "source": "/cortes", "destination": "/cortes.html" },
     { "source": "/servicos-precos", "destination": "/catalogo.html?tipo=servicos" },
     { "source": "/protese-capilar", "destination": "/protese-v2.html" },
