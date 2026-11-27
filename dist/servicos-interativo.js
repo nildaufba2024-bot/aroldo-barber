@@ -26,6 +26,7 @@
     const group = categories[id];
     if (!group) return;
     $('service-art').hidden = true;
+    document.body.classList.add('service-detail-open');
     $('service-detail').hidden = false;
     $('service-detail-title').textContent = group.title;
     const items = services.filter(item => categorize(item) === id);
@@ -49,6 +50,7 @@
   const showCategories = () => {
     $('service-detail').hidden = true;
     $('service-art').hidden = false;
+    document.body.classList.remove('service-detail-open');
     history.replaceState({},'','/servicos');
     window.scrollTo({top:0,behavior:'smooth'});
   };
