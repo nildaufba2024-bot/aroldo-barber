@@ -18,6 +18,7 @@
 .original-cut-catalog .cut-catalog-heading h1 em { color: #e4bd70; font-style: normal; }
 .original-cut-catalog .cut-catalog-heading > p:last-child { max-width: 600px; margin: 0 auto; color: #c7c1b6; font: 400 15px/1.65 'DM Sans', sans-serif; }
 .cut-category-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.2vw, 28px); align-items: stretch; }
+.original-cut-catalog .cut-category-choices[hidden], .original-cut-catalog .cut-category-detail[hidden], .original-cut-catalog .cut-catalog-heading[hidden] { display: none !important; }
 .cut-category-card {
   position: relative; display: block; width: 100%; min-width: 0; aspect-ratio: 1 / 1.08; overflow: hidden; padding: 0;
   border: 1px solid #8b693d; border-radius: 24px; background: #17100a;
