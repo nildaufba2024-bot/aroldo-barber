@@ -4,9 +4,12 @@ body[data-page="catalogo"].v2-dock-on.service-detail-open{padding-bottom:calc(70
 body[data-page="catalogo"] .site-head,body[data-page="catalogo"] .v2-preview-banner{display:none!important}
 .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .service-page{width:100%;max-width:none;margin:0;padding:0}
+.service-stage{position:relative;display:flex;width:100%;justify-content:center;overflow:hidden;background:#080909}
+.service-stage::before{position:absolute;inset:-18px;content:"";background:url("/assets/servicos-valores-aprovado.png") center/cover no-repeat;filter:blur(18px) brightness(.28);transform:scale(1.04)}
+.service-stage[hidden]{display:none!important}
 .service-art{position:relative;width:100%;max-width:1003px;margin:0 auto;line-height:0;isolation:isolate}
 .service-art[hidden]{display:none!important}
-.service-art>img{display:block;width:100%;height:auto;object-fit:contain}
+.service-art>img{display:block;width:100%;height:auto}
 .service-art-hit{position:absolute;left:2.4%;width:95.2%;padding:0;border:0;border-radius:3%;background:transparent;cursor:pointer;touch-action:manipulation;line-height:normal}
 .service-art-hit{transition:background-color .18s ease,box-shadow .18s ease,filter .18s ease; -webkit-tap-highlight-color:#f0c85a55}
 .service-art-hit:focus-visible{outline:3px solid #fff3b0;outline-offset:-5px;background:#d3aa551c;box-shadow:inset 0 0 17px #d39c1766,0 0 14px #ffc83d88;filter:brightness(1.05)}
@@ -31,5 +34,6 @@ body[data-page="catalogo"] .site-head,body[data-page="catalogo"] .v2-preview-ban
 .service-item-price{margin-top:3px;color:#f0c85a;font:800 20px/1.1 "DM Sans",sans-serif}
 .service-empty{padding:18px;border:1px solid #745b2e;border-radius:12px;color:#e8d8b9}
 .service-footer{padding:8px 12px 22px;color:#a89369;text-align:center;font:700 9px "DM Sans",sans-serif;letter-spacing:.2em}.service-footer span{color:#efbd41;margin:0 6px}
+@media(max-width:600px) and (orientation:portrait){.service-stage{height:calc(100vh - 66px - env(safe-area-inset-bottom,0px));height:calc(100dvh - 66px - env(safe-area-inset-bottom,0px));justify-content:flex-start}.service-art{height:100%}.service-art>img{width:100%;height:100%;object-fit:fill}.service-art-hit{left:2.4%;width:95.2%}}
 @media(max-width:600px){.service-detail{padding:17px 12px}.service-list{grid-template-columns:1fr}.service-item{min-height:112px}.service-item img{min-height:112px;width:34%}.service-item-copy{padding:11px}.service-item-copy strong{font-size:17px}.service-item-price{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.service-back{scroll-behavior:auto}}
