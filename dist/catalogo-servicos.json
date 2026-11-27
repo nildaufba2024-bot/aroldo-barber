@@ -1,0 +1,116 @@
+[
+  {
+    "name": "Corte com máquina",
+    "priceCents": 3500,
+    "category": "masculinos",
+    "image": "/assets/corte-perfil-instagram.jpg"
+  },
+  {
+    "name": "Corte na tesoura",
+    "priceCents": 4000,
+    "category": "masculinos",
+    "image": "/assets/corte-classico-instagram.jpg"
+  },
+  {
+    "name": "Corte infantil",
+    "priceCents": 4000,
+    "category": "infantis",
+    "image": "/assets/corte-kids-instagram.jpg"
+  },
+  {
+    "name": "Pezinho",
+    "priceCents": 1000,
+    "category": "tratamentos",
+    "image": "/assets/corte-perfil-instagram.jpg"
+  },
+  {
+    "name": "Sobrancelha",
+    "priceCents": 1000,
+    "category": "tratamentos",
+    "image": "/assets/atendimento-instagram.jpg"
+  },
+  {
+    "name": "Hidratação",
+    "priceCents": 3000,
+    "category": "tratamentos",
+    "image": "/assets/atendimento-instagram.jpg"
+  },
+  {
+    "name": "Relaxamento capilar",
+    "priceCents": 3500,
+    "category": "tratamentos",
+    "image": "/assets/desondulacao-instagram.jpg"
+  },
+  {
+    "name": "Barba simples",
+    "priceCents": 2000,
+    "category": "barbas",
+    "image": "/assets/destaque-barbas-02.jpg"
+  },
+  {
+    "name": "Barba com espuma quente",
+    "priceCents": 2500,
+    "category": "barbas",
+    "image": "/assets/destaque-barbas-02.jpg"
+  },
+  {
+    "name": "Barboterapia com vapor de ozônio",
+    "priceCents": 3000,
+    "category": "barbas",
+    "image": "/assets/destaque-barbas-02.jpg"
+  },
+  {
+    "name": "Nevou",
+    "priceCents": 20000,
+    "category": "coloracao",
+    "image": "/assets/gallery-thumbs/destaque-nevou-01.webp"
+  },
+  {
+    "name": "Luzes",
+    "priceCents": 10000,
+    "category": "coloracao",
+    "image": "/assets/desondulacao-instagram.jpg"
+  },
+  {
+    "name": "Luzes platinadas",
+    "priceCents": 15000,
+    "category": "coloracao",
+    "image": "/assets/desondulacao-instagram.jpg"
+  },
+  {
+    "name": "Pigmentar cabelo",
+    "priceCents": 3500,
+    "category": "coloracao",
+    "image": "/assets/corte-perfil-instagram.jpg"
+  },
+  {
+    "name": "Pigmentar barba",
+    "priceCents": 3000,
+    "category": "coloracao",
+    "image": "/assets/destaque-barbas-02.jpg"
+  },
+  {
+    "name": "Banho de brilho",
+    "priceCents": 4000,
+    "category": "coloracao",
+    "image": "/assets/desondulacao-instagram.jpg"
+  },
+  {
+    "name": "Cabelo + barba simples",
+    "priceCents": 5000,
+    "category": "combos",
+    "image": "/assets/corte-perfil-instagram.jpg"
+  },
+  {
+    "name": "Cabelo + barba com espuma quente",
+    "priceCents": 5500,
+    "category": "combos",
+    "image": "/assets/corte-perfil-instagram.jpg"
+  },
+  {
+    "name": "Cabelo + barboterapia com vapor de ozônio",
+    "priceCents": 6000,
+    "category": "combos",
+    "image": "/assets/corte-perfil-instagram.jpg"
+  }
+]

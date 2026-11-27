@@ -1,0 +1,13 @@
+data/
+node_modules/
+archive/
+design/auditoria-*/
+RELATORIO-*.md
+scripts/m05/provision-admins.mjs
+scripts/m05/test-live.mjs
+scripts/m05/verify-signup.mjs
+supabase/.temp/
+.vercel/
+.env*
+!.env.example
+*.sqlite*

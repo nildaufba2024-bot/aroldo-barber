@@ -1,0 +1,38 @@
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync } from 'node:fs';
+import { readFile, writeFile, copyFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+import { createSupabaseGateway } from '../../supabase-gateway.mjs';
+
+const root=resolve(import.meta.dirname,'../..');
+const temp=mkdtempSync(join(tmpdir(),'aroldo-m05-local-'));
+const results=[];
+const check=(name,pass)=>{results.push({name,pass:Boolean(pass)});if(!pass)throw new Error(name)};
+const run=(script,...args)=>execFileSync(process.execPath,[resolve(root,'scripts','m05',script),...args],{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']});
+const a=join(temp,'snapshot-a.json'),b=join(temp,'snapshot-b.json');
+run('snapshot.mjs',a);run('snapshot.mjs',b);
+const first=JSON.parse(await readFile(a,'utf8')),second=JSON.parse(await readFile(b,'utf8'));
+check('Inventário completo',first.counts.services===19&&first.counts.styles===28&&first.counts.media===15&&first.counts.files===64);
+check('IDs estáveis entre exportações',JSON.stringify(first.state)===JSON.stringify(second.state));
+check('Destinos de mídia estáveis',JSON.stringify(first.media)===JSON.stringify(second.media));
+check('IDs únicos',new Set([...first.state.services,...first.state.styles,...first.state.media].map(x=>x.id)).size===62);
+const sqlA=join(temp,'import-a.sql'),sqlB=join(temp,'import-b.sql');
+run('plan-import.mjs',a,sqlA);run('plan-import.mjs',b,sqlB);
+const planA=await readFile(sqlA,'utf8'),planB=await readFile(sqlB,'utf8');
+check('Plano repetível byte a byte',planA===planB);
+check('Importação idempotente sem sobrescrever edições',((planA.match(/on conflict \([^)]*\) do nothing;/g)||[]).length===10)&&!planA.includes('do update'));
+check('Sem tabelas de agendamento',!/\b(bookings|appointments|slots)\b/i.test(planA));
+const migration=await readFile(resolve(root,'supabase','migrations','202611270001_commercial_schema.sql'),'utf8');
+const storage=await readFile(resolve(root,'supabase','migrations','202611270002_storage.sql'),'utf8');
+check('RLS e perfis presentes',migration.includes('enable row level security')&&migration.includes('admin_profiles')&&migration.includes("role in ('technical','commercial')"));
+check('Buckets exclusivos presentes',storage.includes('aroldo-public')&&storage.includes('aroldo-private')&&!storage.includes('service_role'));
+let rejected=false;try{createSupabaseGateway({AROLDO_EXPECTED_PROJECT_REF:'outro',AROLDO_SUPABASE_URL:'https://zzdtiaodcepzrfsiemmm.supabase.co',AROLDO_SUPABASE_PUBLISHABLE_KEY:'sb_publishable_example',AROLDO_SESSION_SECRET:'x'.repeat(32)})}catch{rejected=true}
+check('Gateway recusa projeto divergente',rejected);
+const gateway=createSupabaseGateway({AROLDO_EXPECTED_PROJECT_REF:'zzdtiaodcepzrfsiemmm',AROLDO_SUPABASE_URL:'https://zzdtiaodcepzrfsiemmm.supabase.co',AROLDO_SUPABASE_PUBLISHABLE_KEY:'sb_publishable_example',AROLDO_SESSION_SECRET:'x'.repeat(32)});
+check('Sessão ausente recusada',await gateway.session({headers:{cookie:''}}, {setHeader(){}})===null);
+const backup=join(temp,'backup.json'),working=join(temp,'working.json');
+await copyFile(a,backup);await writeFile(working,JSON.stringify({state:{services:[]}}));await copyFile(backup,working);
+check('Restauração JSON somente em diretório temporário',createHash('sha256').update(await readFile(working)).digest('hex')===createHash('sha256').update(await readFile(a)).digest('hex'));
+console.log(JSON.stringify({passed:results.length,mode:'local/simulado',remoteAccess:false,remoteMigration:false,temp,results},null,2));

@@ -1,0 +1,10 @@
+data/
+archive/
+design/
+.env
+.env.*
+!.env.example
+supabase/.temp/
+*.sqlite*
+node_modules/
+RELATORIO-*.md
