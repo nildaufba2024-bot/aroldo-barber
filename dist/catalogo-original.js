@@ -14,7 +14,10 @@
   let selected = null;
 
   const imagePath = value => {
-    const path = String(value || '').replace(/^\.\//, '');
+    let path = String(value || '').trim();
+    if (path.startsWith('./assets/')) path = path.slice(1);
+    else if (path.startsWith('assets/')) path = '/' + path;
+    else if (path.startsWith('./media/public/')) path = path.slice(1);
     return /^(\/assets\/|\/media\/public\/)[a-z0-9/_\-.]+\.(?:jpg|jpeg|png|webp|svg)$/i.test(path)
       ? path : '/assets/aroldo-logo-oficial.webp';
   };
