@@ -11,6 +11,16 @@
     }
   },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/api/index?aroldo_path=$1" }
+    { "source": "/api/public/(.*)", "destination": "/api/index?aroldo_path=api/public/$1" },
+    { "source": "/api/panel/(.*)", "destination": "/api/index?aroldo_path=api/panel/$1" },
+    { "source": "/api/admin/(.*)", "destination": "/api/index?aroldo_path=api/admin/$1" },
+    { "source": "/media/(.*)", "destination": "/api/index?aroldo_path=media/$1" },
+    { "source": "/cortes", "destination": "/cortes.html" },
+    { "source": "/servicos-precos", "destination": "/catalogo.html?tipo=servicos" },
+    { "source": "/protese-capilar", "destination": "/protese-v2.html" },
+    { "source": "/galeria", "destination": "/galeria-v2.html" },
+    { "source": "/contato", "destination": "/local-v2.html" },
+    { "source": "/local", "destination": "/local-v2.html" },
+    { "source": "/painel", "destination": "/painel.html" }
   ]
 }
