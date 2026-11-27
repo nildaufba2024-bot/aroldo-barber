@@ -1,6 +1,6 @@
 (() => {
   const page = document.body.dataset.page || '';
-  const current = page === 'catalogo' ? 'catalog' : page === 'local' ? 'local' : ['gallery','protese','share'].includes(page) ? 'more' : 'home';
+  const current = ['catalogo','cortes'].includes(page) ? 'catalog' : page === 'local' ? 'local' : ['gallery','protese','share'].includes(page) ? 'more' : 'home';
   const icons = {
     home:'<path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/>',
     catalog:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
@@ -10,7 +10,7 @@
   };
   const entries = [
     ['home','Início','/'],
-    ['catalog','Catálogo','/catalogo.html'],
+    ['catalog','Catálogo','/cortes'],
     ['local','Local','/local'],
     ['whatsapp','WhatsApp','https://wa.me/5511948446801'],
     ['more','Mais',null]

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080909">
+  <meta name="description" content="Conheça os 18 cortes masculinos, 5 cortes infantis e 5 estilos de barba do catálogo Aroldo Barber.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Aroldo Barber">
+  <title>Cortes e estilos · Aroldo Barber</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/v2.css">
+  <link rel="stylesheet" href="/v2-nav.css">
+  <link rel="stylesheet" href="/catalogo-original.css">
+  <script src="/v2.js" defer></script>
+  <script src="/catalogo-original.js" defer></script>
+</head>
+<body data-page="cortes">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-head">
+    <a class="brand" href="/" aria-label="Aroldo Barber, início"><img src="/assets/aroldo-logo-fachada.webp" alt="Aroldo Barber"></a>
+    <nav class="desktop-nav" aria-label="Navegação principal"><a href="/">Início</a><a href="/cortes" aria-current="page">Catálogo</a><a href="/catalogo.html?tipo=servicos">Serviços</a><a href="/protese-capilar">Prótese capilar</a><a href="/galeria">Galeria</a><a href="/compartilhar.html">Compartilhar</a></nav>
+    <a class="head-cta" href="https://wa.me/5511948446801" target="_blank" rel="noopener noreferrer">Falar com a equipe <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="conteudo" class="original-cut-catalog">
+    <div class="original-cut-wrap">
+      <header id="cut-category-heading" class="cut-catalog-heading">
+        <p class="overline">CATÁLOGO AROLDO BARBER</p>
+        <h1>CORTES E <em>ESTILOS</em></h1>
+        <p>Escolha uma categoria para conhecer os cortes e estilos disponíveis.</p>
+      </header>
+      <section id="cut-category-choices" class="cut-category-choices" aria-label="Categorias do catálogo">
+        <button class="cut-category-card" type="button" data-category-choice="masculinos" aria-label="Ver 18 cortes masculinos">
+          <img src="/assets/categories/masculinos.webp" alt="Corte masculino com acabamento definido" width="960" height="1200">
+          <span class="cut-category-bar"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="10" cy="35" r="5"/><circle cx="25" cy="35" r="5"/><path d="M14 32 39 6M28 32 10 6M36 8l4-4M10 6l-3-3"/></svg><span class="cut-category-copy"><strong>MASCULINOS</strong><small>18 cortes · Ver cortes masculinos</small></span><span class="cut-category-arrow" aria-hidden="true">→</span></span>
+        </button>
+        <button class="cut-category-card" type="button" data-category-choice="infantis" aria-label="Ver 5 cortes infantis">
+          <img src="/assets/categories/infantis.webp" alt="Corte infantil moderno" width="960" height="1200">
+          <span class="cut-category-bar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 22v-5C10 8 16 4 24 4s14 4 14 13v5M10 19c-4-1-6 1-6 5s3 6 7 5c2 8 7 13 13 13s11-5 13-13c4 1 7-1 7-5s-2-6-6-5M12 17c4-1 5-5 8-6 4 4 9 4 16 6M18 26h.1M30 26h.1M20 34c3 2 5 2 8 0"/></svg><span class="cut-category-copy"><strong>INFANTIS</strong><small>5 cortes · Ver cortes infantis</small></span><span class="cut-category-arrow" aria-hidden="true">→</span></span>
+        </button>
+        <button class="cut-category-card" type="button" data-category-choice="barbas" aria-label="Ver 5 estilos de barba">
+          <img src="/assets/categories/barbas.webp" alt="Estilo de barba com contornos alinhados" width="960" height="1200">
+          <span class="cut-category-bar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 9c-4 9-3 16 1 21 2 8 7 13 12 15 5-2 10-7 12-15 4-5 5-12 1-21M12 24c3 1 5 0 8-3l4 3 4-3c3 3 5 4 8 3M16 30c2 2 4 2 8 0 4 2 6 2 8 0M21 36c2 1 4 1 6 0"/></svg><span class="cut-category-copy"><strong>BARBAS</strong><small>5 estilos · Ver estilos de barba</small></span><span class="cut-category-arrow" aria-hidden="true">→</span></span>
+        </button>
+      </section>
+      <section id="cut-category-detail" class="cut-category-detail" aria-labelledby="cut-category-title" hidden>
+        <button id="cut-category-back" class="cut-category-back" type="button">← Voltar às categorias</button>
+        <h2 id="cut-category-title" class="cut-category-title"></h2>
+        <p id="showcase-status" class="cut-catalog-status" role="status" aria-live="polite"></p>
+        <div id="cut-catalog-grid" class="cut-detail-grid" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

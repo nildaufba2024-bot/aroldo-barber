@@ -1,7 +1,7 @@
 const CACHE_PREFIX = 'aroldo-barber-';
-const CACHE_NAME = `${CACHE_PREFIX}v123-supabase-homologacao`;
-const MEDIA_CACHE = `${CACHE_PREFIX}v123-supabase-homologacao-media`;
-const DATA_CACHE = `${CACHE_PREFIX}v123-supabase-homologacao-public-data`;
+const CACHE_NAME = `${CACHE_PREFIX}v124-catalogo-original`;
+const MEDIA_CACHE = `${CACHE_PREFIX}v124-catalogo-original-media`;
+const DATA_CACHE = `${CACHE_PREFIX}v124-catalogo-original-public-data`;
 const MAX_MEDIA_ENTRIES = 48;
 const APP_SHELL = './index.html';
 const PRECACHE = [
@@ -27,6 +27,41 @@ const PRECACHE = [
   './compartilhar.js',
   './vendor/qrcode.js',
   './cortes-catalogo.json',
+  './cortes.html',
+  './catalogo-original.css',
+  './catalogo-original.js',
+  './assets/cortes-ferramentas-fundo.webp',
+  './assets/categories/masculinos.webp',
+  './assets/categories/infantis.webp',
+  './assets/categories/barbas.webp',
+  './assets/cortes/masculinos/mullet.webp',
+  './assets/cortes/masculinos/moicano.webp',
+  './assets/cortes/masculinos/taper-fade.webp',
+  './assets/cortes/masculinos/militar.webp',
+  './assets/cortes/masculinos/high-fade.webp',
+  './assets/cortes/masculinos/tradicional.webp',
+  './assets/cortes/masculinos/taper-fade-moderno.webp',
+  './assets/cortes/masculinos/afro-com-nudred.webp',
+  './assets/cortes/masculinos/social-classico.webp',
+  './assets/cortes/masculinos/mid-fade.webp',
+  './assets/cortes/masculinos/razor-part.webp',
+  './assets/cortes/masculinos/low-fade.webp',
+  './assets/cortes/masculinos/faux-hawx.webp',
+  './assets/cortes/masculinos/buzz-cut.webp',
+  './assets/cortes/masculinos/short-fringe.webp',
+  './assets/cortes/masculinos/undercut.webp',
+  './assets/cortes/masculinos/old-money.webp',
+  './assets/cortes/masculinos/pompadour.webp',
+  './assets/cortes/infantis/taper-fade-cacheado.webp',
+  './assets/cortes/infantis/side-part.webp',
+  './assets/cortes/infantis/razor-partiu.webp',
+  './assets/cortes/infantis/classico-na-tesoura.webp',
+  './assets/cortes/infantis/tigelinha.webp',
+  './assets/cortes/barbas/barba-lenhador.webp',
+  './assets/cortes/barbas/barba-social.webp',
+  './assets/cortes/barbas/barba-cavanhaque.webp',
+  './assets/cortes/barbas/barba-espartana.webp',
+  './assets/cortes/barbas/barba-italiana.webp',
   './manifest.webmanifest',
   './assets/aroldo-logo-oficial.webp',
   './assets/barbearia-ambiente-fundo.webp',
@@ -96,7 +131,7 @@ self.addEventListener('fetch', event => {
         }
         return response;
       } catch {
-        return (await caches.match(request)) || (await caches.match(APP_SHELL));
+        return (await caches.match(request, { ignoreSearch: true })) || (url.pathname === '/cortes' ? await caches.match('./cortes.html') : null) || (await caches.match(APP_SHELL));
       }
     })());
     return;
