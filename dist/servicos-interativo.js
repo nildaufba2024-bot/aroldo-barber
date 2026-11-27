@@ -22,19 +22,23 @@
     if (['masculinos','infantis','tratamentos'].includes(category)) return 'cabelo';
     return null;
   };
+  const artScreens = {cabelo:'service-hair-art',barba:'service-beard-art',desondulacao:'service-relax-art',combos:'service-combos-art'};
   const showCategory = id => {
     const group = categories[id];
     if (!group) return;
     $('service-stage').hidden = true;
-    document.body.classList.add('service-detail-open');
-    $('service-hair-art').hidden = id !== 'cabelo';
-    document.body.classList.toggle('service-hair-open', id === 'cabelo');
-    $('service-detail').hidden = id === 'cabelo';
-    if (id === 'cabelo') {
+    $('service-detail').hidden = true;
+    document.querySelectorAll('.service-category-art').forEach(screen => { screen.hidden = screen.id !== artScreens[id]; });
+    document.body.classList.add('service-category-art-open');
+    document.body.classList.remove('service-detail-open','service-hair-open');
+    if (artScreens[id]) {
       window.scrollTo({top:0,behavior:'smooth'});
       history.replaceState({serviceCategory:id},'',`/servicos?categoria=${encodeURIComponent(id)}`);
       return;
     }
+    document.body.classList.remove('service-category-art-open');
+    document.body.classList.add('service-detail-open');
+    $('service-detail').hidden = false;
     $('service-detail-title').textContent = group.title;
     const items = services.filter(item => categorize(item) === id);
     $('service-status').textContent = offline ? 'Exibindo catálogo salvo offline.' : localFallback ? 'Exibindo cópia local; sincronização online indisponível.' : `${items.length} ${items.length === 1 ? 'serviço disponível' : 'serviços disponíveis'}`;
@@ -57,8 +61,8 @@
   const showCategories = () => {
     $('service-detail').hidden = true;
     $('service-stage').hidden = false;
-    $('service-hair-art').hidden = true;
-    document.body.classList.remove('service-detail-open','service-hair-open');
+    document.querySelectorAll('.service-category-art').forEach(screen => { screen.hidden = true; });
+    document.body.classList.remove('service-detail-open','service-hair-open','service-category-art-open');
     history.replaceState({},'','/servicos');
     window.scrollTo({top:0,behavior:'smooth'});
   };
@@ -82,8 +86,8 @@
   document.querySelectorAll('.v2-more-dialog a').forEach(link => { if (/serviços e valores/i.test(link.textContent)) link.href = '/servicos'; });
   document.querySelectorAll('[data-service-category]').forEach(button => button.addEventListener('click',() => showCategory(button.dataset.serviceCategory)));
   $('service-back').addEventListener('click',showCategories);
-  $('service-hair-back').addEventListener('click',showCategories);
-  $('service-hair-menu').addEventListener('click',() => document.getElementById('v2-more-open')?.click());
+  document.querySelectorAll('.service-art-back-hit').forEach(button => button.addEventListener('click',showCategories));
+  document.querySelectorAll('.service-art-menu-hit').forEach(button => button.addEventListener('click',() => document.getElementById('v2-more-open')?.click()));
   window.addEventListener('popstate',() => { const selected = new URLSearchParams(location.search).get('categoria'); categories[selected] ? showCategory(selected) : showCategories(); });
   load().catch(() => { $('service-status').textContent = 'Não foi possível carregar os serviços agora.'; });
 })();

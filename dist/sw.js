@@ -1,7 +1,7 @@
 const CACHE_PREFIX = 'aroldo-barber-';
-const CACHE_NAME = `${CACHE_PREFIX}v130-cabelo-art-interativa`;
-const MEDIA_CACHE = `${CACHE_PREFIX}v130-cabelo-art-interativa-media`;
-const DATA_CACHE = `${CACHE_PREFIX}v130-cabelo-art-interativa-public-data`;
+const CACHE_NAME = `${CACHE_PREFIX}v133-artes-seguras-pwa`;
+const MEDIA_CACHE = `${CACHE_PREFIX}v133-artes-seguras-pwa-media`;
+const DATA_CACHE = `${CACHE_PREFIX}v133-artes-seguras-pwa-public-data`;
 const MAX_MEDIA_ENTRIES = 48;
 const APP_SHELL = './index.html';
 const PRECACHE = [
@@ -17,6 +17,9 @@ const PRECACHE = [
   './servicos-interativo.js',
   './assets/servicos-valores-aprovado.png',
   './assets/cabelo-valores-aprovado.png',
+  './assets/combos-valores-aprovado.png',
+  './assets/desondulacao-valores-aprovado.png',
+  './assets/barba-valores-aprovado.png',
   './compartilhar.html',
   './galeria-v2.html',
   './protese-v2.html',
