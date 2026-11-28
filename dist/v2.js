@@ -62,7 +62,7 @@
   document.getElementById('v2-more-open').addEventListener('click', () => dialog.showModal());
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  if (!document.querySelector('.preview-ribbon')) {
+  if (page !== 'cortes' && !document.querySelector('.preview-ribbon')) {
     const ribbon = document.createElement('div');
     ribbon.className = 'v2-preview-banner';
     ribbon.textContent = 'PRÉVIA LOCAL · SEM PUBLICAÇÃO';
