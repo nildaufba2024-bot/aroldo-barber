@@ -1,7 +1,7 @@
 const CACHE_PREFIX = 'aroldo-barber-';
-const CACHE_NAME = `${CACHE_PREFIX}v140-home-aprovada-pwa`;
-const MEDIA_CACHE = `${CACHE_PREFIX}v140-home-aprovada-pwa-media`;
-const DATA_CACHE = `${CACHE_PREFIX}v140-home-aprovada-pwa-public-data`;
+const CACHE_NAME = `${CACHE_PREFIX}v142-galeria-instagram-pwa`;
+const MEDIA_CACHE = `${CACHE_PREFIX}v142-galeria-instagram-pwa-media`;
+const DATA_CACHE = `${CACHE_PREFIX}v142-galeria-instagram-pwa-public-data`;
 const MAX_MEDIA_ENTRIES = 48;
 const APP_SHELL = './index.html';
 const PRECACHE = [
@@ -78,6 +78,15 @@ const PRECACHE = [
   './assets/protese-instagram.jpg',
   './assets/espaco-instagram.jpg',
   './assets/destaque-barbas-02.jpg',
+  './assets/gallery-covers/artistas.webp',
+  './assets/gallery-covers/premiacoes.webp',
+  './assets/gallery-covers/barbas.webp',
+  './assets/gallery-covers/kids.webp',
+  './assets/gallery-covers/nevou.webp',
+  './assets/gallery-covers/desenho.webp',
+  './assets/gallery-covers/cortes.webp',
+  './assets/gallery-covers/visagismo.webp',
+  './assets/gallery-covers/proteses.webp',
   './assets/icon.svg',
   './assets/home-kit/hero_referencia.png',
   './assets/home-kit/catalogo.png',
