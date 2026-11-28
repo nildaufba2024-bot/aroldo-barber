@@ -1,7 +1,7 @@
 const CACHE_PREFIX = 'aroldo-barber-';
-const CACHE_NAME = `${CACHE_PREFIX}v134-artes-ajustadas-pwa`;
-const MEDIA_CACHE = `${CACHE_PREFIX}v134-artes-ajustadas-pwa-media`;
-const DATA_CACHE = `${CACHE_PREFIX}v134-artes-ajustadas-pwa-public-data`;
+const CACHE_NAME = `${CACHE_PREFIX}v135-home-aprovada-pwa`;
+const MEDIA_CACHE = `${CACHE_PREFIX}v135-home-aprovada-pwa-media`;
+const DATA_CACHE = `${CACHE_PREFIX}v135-home-aprovada-pwa-public-data`;
 const MAX_MEDIA_ENTRIES = 48;
 const APP_SHELL = './index.html';
 const PRECACHE = [
@@ -79,6 +79,16 @@ const PRECACHE = [
   './assets/espaco-instagram.jpg',
   './assets/destaque-barbas-02.jpg',
   './assets/icon.svg',
+  './assets/home-kit/hero_referencia.png',
+  './assets/home-kit/catalogo.png',
+  './assets/home-kit/whatsapp.png',
+  './assets/home-kit/instagram.png',
+  './assets/home-kit/localizacao.png',
+  './assets/home-kit/servicos_e_valores.png',
+  './assets/home-kit/protese_capilar.png',
+  './assets/home-kit/galeria.png',
+  './assets/home-kit/conheca_o_aroldo.png',
+  './assets/home-kit/barra_inferior.png',
   './assets/icon-180.png',
   './assets/icon-192.png',
   './assets/icon-512.png'
