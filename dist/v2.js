@@ -1,7 +1,8 @@
 (() => {
   const page = document.body.dataset.page || '';
   const path = location.pathname.replace(/\/$/, '') || '/';
-  const current = ['catalogo','cortes'].includes(page) ? 'catalog' : page === 'services' || page === 'servicos' || ['/servicos','/servicos.html'].includes(path) || new URLSearchParams(location.search).get('tipo') === 'servicos' ? 'services' : ['gallery','protese','share','local'].includes(page) ? 'more' : 'home';
+  const isServicesPage = page === 'services' || page === 'servicos' || ['/servicos','/servicos.html'].includes(path) || new URLSearchParams(location.search).get('tipo') === 'servicos';
+  const current = isServicesPage ? 'services' : ['catalogo','cortes'].includes(page) ? 'catalog' : ['gallery','protese','share','local'].includes(page) ? 'more' : 'home';
   const icons = {
     home:'<path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/>',
     catalog:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 8.5l4.5 4.5M8.1 8.1 12 12"/>',
