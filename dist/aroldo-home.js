@@ -137,6 +137,17 @@
   window.addEventListener('online', refreshHours);
   window.addEventListener('offline', refreshHours);
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    let refreshingForWorkerUpdate = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshingForWorkerUpdate) return;
+      refreshingForWorkerUpdate = true;
+      location.reload();
+    });
+    window.addEventListener('load', async () => {
+      try {
+        const registration = await navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' });
+        await registration.update();
+      } catch {}
+    });
   }
 })();

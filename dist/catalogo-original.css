@@ -59,7 +59,7 @@
   .cut-category-copy small { font-size: 8px; }
   .cut-detail-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 }
-@media (max-width: 699px) {
+@media (max-width: 699px), (display-mode: standalone) and (max-width: 900px) {
   .original-cut-wrap { width: min(100% - 28px, 560px); }
   .original-cut-catalog .cut-catalog-heading { margin-bottom: 22px; text-align: left; }
   .original-cut-catalog .cut-catalog-heading h1 { font-size: clamp(40px, 11vw, 56px); }
@@ -76,6 +76,9 @@
   .cut-category-back { margin-bottom: 20px; }
   .cut-card-media h3 { right: 7px; bottom: 9px; left: 7px; font-size: clamp(12px, 3.7vw, 16px); }
 }
+@media (display-mode: standalone) and (min-width: 700px) and (max-width: 900px) {
+  body[data-page="cortes"] .cut-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
 @media (max-width: 350px) {
   .cut-category-bar { inset: auto 8px 8px; gap: 8px; padding: 9px; }
   .cut-category-bar svg { width: 30px; height: 30px; }
@@ -84,45 +87,33 @@
   .cut-category-arrow { width: 32px; height: 32px; }
   .cut-detail-grid { gap: 8px; }
 }
-/* Tela de categorias: remove o espaço do cabeçalho e usa a altura útil no mobile. */
-@media (max-width: 699px) {
-  body[data-page="cortes"].v2-dock-on { padding-bottom: 0 !important; }
+/* Mobile e PWA: uma capa grande por categoria, como na referência aprovada. */
+@media (max-width: 699px), (display-mode: standalone) and (max-width: 900px) {
   body[data-page="cortes"] .original-cut-catalog {
-    min-height: 100svh;
-    padding: 16px 0 calc(84px + env(safe-area-inset-bottom, 0px));
+    min-height: 0;
+    padding: 18px 0 20px;
     border-top: 0;
     background-attachment: scroll;
   }
-  body[data-page="cortes"] .original-cut-wrap {
-    display: flex;
-    min-height: calc(100svh - 100px);
-    flex-direction: column;
-  }
-  body[data-page="cortes"] .cut-catalog-heading { flex: none; margin-bottom: 18px; text-align: center; }
+  body[data-page="cortes"] .original-cut-wrap { display: block; min-height: 0; width: min(100% - 28px, 560px); }
+  body[data-page="cortes"] .cut-catalog-heading { margin: 0 auto 18px; text-align: center; }
   body[data-page="cortes"] .cut-catalog-heading .overline { margin-bottom: 8px; }
   body[data-page="cortes"] .cut-catalog-heading h1 { margin: 0 0 8px; font-size: clamp(36px, 9vw, 48px); }
   body[data-page="cortes"] .cut-catalog-heading > p:last-child { font-size: 12px; line-height: 1.4; }
-  body[data-page="cortes"] .cut-category-choices {
-    flex: 1;
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: minmax(clamp(170px, 22svh, 220px), 1fr);
-    align-items: stretch;
-    gap: 10px;
-  }
+  body[data-page="cortes"] .cut-category-choices { grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 0; }
   body[data-page="cortes"] .cut-category-card {
-    height: 100%;
-    min-height: clamp(170px, 22svh, 220px);
+    height: auto;
+    min-height: 0;
     max-height: none;
-    aspect-ratio: auto;
-    border-radius: 15px;
+    aspect-ratio: 4 / 5;
+    border-radius: 20px;
   }
-  body[data-page="cortes"] .cut-category-card > img { object-position: center 27%; }
-  body[data-page="cortes"] .cut-category-bar { inset: auto 5px 5px; min-height: 70px; gap: 4px; padding: 7px 5px; border-radius: 10px; }
-  body[data-page="cortes"] .cut-category-bar svg { width: 23px; height: 23px; }
-  body[data-page="cortes"] .cut-category-copy { gap: 4px; }
-  body[data-page="cortes"] .cut-category-copy strong { font-size: clamp(10px, 2.8vw, 14px); text-align: center; }
-  body[data-page="cortes"] .cut-category-copy small { font-size: clamp(6px, 1.7vw, 8px); line-height: 1.2; text-align: center; }
-  body[data-page="cortes"] .cut-category-arrow { width: 25px; height: 25px; font-size: 18px; }
+  body[data-page="cortes"] .cut-category-card > img { object-position: center 30%; }
+  body[data-page="cortes"] .cut-category-bar { inset: auto 9px 9px; min-height: 77px; gap: 10px; padding: 10px 12px; border-radius: 15px; }
+  body[data-page="cortes"] .cut-category-bar svg { width: 34px; height: 34px; }
+  body[data-page="cortes"] .cut-category-copy strong { font-size: clamp(17px, 5vw, 23px); text-align: left; }
+  body[data-page="cortes"] .cut-category-copy small { font-size: clamp(8px, 2.4vw, 10px); line-height: 1.2; text-align: left; }
+  body[data-page="cortes"] .cut-category-arrow { width: 36px; height: 36px; font-size: 23px; }
 }
 @media (max-width: 380px) {
   body[data-page="cortes"] .cut-category-bar { inset: auto 8px 8px; min-height: 64px; gap: 8px; padding: 8px; }
