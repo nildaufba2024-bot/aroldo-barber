@@ -1,12 +1,13 @@
 const CACHE_PREFIX = 'aroldo-barber-';
-const CACHE_NAME = `${CACHE_PREFIX}v144-nav-active-services`;
-const MEDIA_CACHE = `${CACHE_PREFIX}v144-nav-active-services-media`;
-const DATA_CACHE = `${CACHE_PREFIX}v144-nav-active-services-public-data`;
+const CACHE_NAME = `${CACHE_PREFIX}v145-catalogo-cortes-art`;
+const MEDIA_CACHE = `${CACHE_PREFIX}v145-catalogo-cortes-art-media`;
+const DATA_CACHE = `${CACHE_PREFIX}v145-catalogo-cortes-art-public-data`;
 const MAX_MEDIA_ENTRIES = 48;
 const APP_SHELL = './index.html';
 const PRECACHE = [
   './',
   './index.html',
+  './assets/home-kit/catalogo-cortes-aprovado.jpg',
   './aroldo-home-preview.html',
   './aroldo-home.css',
   './aroldo-home.js',
