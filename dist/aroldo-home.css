@@ -74,7 +74,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .more-close,.video-dialog>button{position:absolute;top:15px;right:15px;width:44px;height:44px;border:1px solid var(--gold);background:#242017;color:#fff;font-size:28px}
 .video-dialog{width:min(800px,100%);padding-top:64px}
 .video-dialog video{width:100%;max-height:70dvh}
-@media(max-width:700px){body{height:100dvh;overflow:hidden}.home-shell{height:calc(100dvh - 66px - env(safe-area-inset-bottom,0px));min-height:0;overflow-y:auto;overscroll-behavior-y:contain}.app-nav{display:flex}.home-hero{min-height:310px;padding:12px 15px 18px}.brand-logo{width:64%;height:155px;margin:auto auto 8px}.home-hero h1{font-size:35px}.hero-intro{max-width:300px;margin:8px auto 11px;font-size:11px}.home-status{min-width:205px;min-height:30px;padding:3px 10px;border-width:1px;font-size:13px}.home-status:before{width:8px;height:8px}.home-status[data-tone="unavailable"]{font-size:10px}.home-schedule{margin-top:5px;font-size:11px}.actions{padding:8px 13px 0}.action-main{height:110px;margin-bottom:8px;border-radius:15px}.main-icon{flex-basis:21%}.main-copy{flex-basis:50%;padding-left:9px;border-width:1px}.main-copy strong{font-size:33px}.main-copy small{margin-top:8px;font-size:7px;letter-spacing:.09em}.main-arrow{right:8px;width:29px;height:29px;font-size:26px}.service-grid{gap:7px}.service{height:59px;border-width:1px;border-radius:13px}.service-icon{flex-basis:28%}.service-icon svg{width:28px;height:28px}.service-copy{height:65%;padding-left:8px;border-width:1px}.service-copy strong{font-size:12px}.service-copy small{margin-top:2px;font-size:6px;letter-spacing:.02em}.video-card{height:92px;margin-top:8px;border-width:1px;border-radius:15px}.video-icon{flex-basis:19%}.video-icon svg{width:44px;height:44px}.video-copy{flex-basis:33%}.video-copy strong{font-size:22px}.video-copy small{margin-top:5px;font-size:6px}.video-copy b{margin-top:6px;padding:4px 7px;font-size:7px}.video-photo{margin:5px;border-radius:9px}.share-link{min-height:38px;margin-top:0;font-size:9px}.ornament{padding:5px 0}.ornament b{font-size:15px}.home-footer{padding-bottom:15px}.home-footer strong{font-size:25px}.home-footer small{font-size:7px}}
+@media(max-width:700px), (max-resolution:1dppx) and (max-width:900px){body{height:100dvh;overflow:hidden}.home-shell{height:calc(100dvh - 66px - env(safe-area-inset-bottom,0px));min-height:0;overflow-y:auto;overscroll-behavior-y:contain}.app-nav{display:flex}.home-hero{min-height:310px;padding:12px 15px 18px}.brand-logo{width:64%;height:155px;margin:auto auto 8px}.home-hero h1{font-size:35px}.hero-intro{max-width:300px;margin:8px auto 11px;font-size:11px}.home-status{min-width:205px;min-height:30px;padding:3px 10px;border-width:1px;font-size:13px}.home-status:before{width:8px;height:8px}.home-status[data-tone="unavailable"]{font-size:10px}.home-schedule{margin-top:5px;font-size:11px}.actions{padding:8px 13px 0}.action-main{height:110px;margin-bottom:8px;border-radius:15px}.main-icon{flex-basis:21%}.main-copy{flex-basis:50%;padding-left:9px;border-width:1px}.main-copy strong{font-size:33px}.main-copy small{margin-top:8px;font-size:7px;letter-spacing:.09em}.main-arrow{right:8px;width:29px;height:29px;font-size:26px}.service-grid{gap:7px}.service{height:59px;border-width:1px;border-radius:13px}.service-icon{flex-basis:28%}.service-icon svg{width:28px;height:28px}.service-copy{height:65%;padding-left:8px;border-width:1px}.service-copy strong{font-size:12px}.service-copy small{margin-top:2px;font-size:6px;letter-spacing:.02em}.video-card{height:92px;margin-top:8px;border-width:1px;border-radius:15px}.video-icon{flex-basis:19%}.video-icon svg{width:44px;height:44px}.video-copy{flex-basis:33%}.video-copy strong{font-size:22px}.video-copy small{margin-top:5px;font-size:6px}.video-copy b{margin-top:6px;padding:4px 7px;font-size:7px}.video-photo{margin:5px;border-radius:9px}.share-link{min-height:38px;margin-top:0;font-size:9px}.ornament{padding:5px 0}.ornament b{font-size:15px}.home-footer{padding-bottom:15px}.home-footer strong{font-size:25px}.home-footer small{font-size:7px}}
 @media(max-width:370px){.service-copy strong{font-size:10px}.service-copy small{font-size:5px}.home-hero{min-height:300px}.main-copy strong{font-size:29px}}
 @media(prefers-reduced-motion:reduce){.action{transition:none}}
 
@@ -107,7 +107,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .app-nav-item+ .app-nav-item{border-left:1px solid #c8a15733;border-radius:0}
 .app-nav-item.is-current{border:1px solid #ffc22c;border-radius:11px;background:linear-gradient(#7f4e09,#352208);box-shadow:inset 0 0 7px #f9bc3a80,0 0 8px #f9bc3a70}
 
-@media(max-width:700px){
+@media(max-width:700px), (max-resolution:1dppx) and (max-width:900px){
   .home-hero{min-height:313px;padding:9px 13px 12px}
   .brand-logo{height:150px;margin:auto auto 5px}
   .hero-divider{gap:7px;width:60%;margin:5px auto 0}
@@ -139,7 +139,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 @media(max-width:400px){.service-copy strong{font-size:clamp(9px,3vw,11px);letter-spacing:-.03em}.service-copy small{font-size:5.5px}.service-arrow{margin-right:4px}}
 
 /* A leitura dos atalhos tem prioridade nas telas estreitas. */
-@media(max-width:700px){
+@media(max-width:700px), (max-resolution:1dppx) and (max-width:900px){
   .service{min-height:64px;height:auto}
   .service-icon{flex-basis:25%}
   .service-icon svg{width:26px;height:26px}
@@ -183,7 +183,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   .app-nav-item{font-size:20px;gap:5px}
   .app-nav-item svg{width:42px;height:42px}
 }
-@media(max-width:700px){.app-nav{left:0;right:0;width:100%;transform:none}.share-link{min-height:44px}.actions{padding-bottom:22px}}
+@media(max-width:700px), (max-resolution:1dppx) and (max-width:900px){.app-nav{left:0;right:0;width:100%;transform:none}.share-link{min-height:44px}.actions{padding-bottom:22px}}
 
 /* Home aprovada: usa os recortes originais fornecidos como atalhos acessíveis. */
 .preview-note{display:none!important}
@@ -222,7 +222,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .nav-home{left:3.5%;width:20%}.nav-catalog{left:23.5%;width:19%}.nav-local{left:42.5%;width:19%}.nav-whatsapp{left:61.5%;width:19%}.nav-more{left:80.5%;width:17%}
 @media(min-width:701px){.home-shell{padding-bottom:clamp(48px,14.61vw,150px)}.home-hero{--hero-art-height:38.5vw}.app-nav{height:clamp(48px,14.61vw,150px)}.app-nav-art{bottom:0}.app-nav-hit{bottom:0}}
 @media(min-width:1024px){.home-hero{--hero-art-height:394px}}
-@media(max-width:700px){.home-shell{display:flex;height:calc(100dvh - clamp(48px,14.61vw,150px) - env(safe-area-inset-bottom,0px));min-height:0;padding-bottom:0;flex-direction:column}.home-shell:before{background:linear-gradient(180deg,#08090912 0%,#0809091e 48%,#0809099c 64%,#080909a8 100%)}.home-hero{--hero-art-height:38.5vw;flex:0 0 auto;min-height:clamp(340px,42dvh,410px);justify-content:center;padding:12px 13px 18px;background:url('/assets/barbearia-ambiente-fundo.webp') center 38%/cover no-repeat}.brand-logo{width:min(64%,390px);height:clamp(170px,20dvh,195px);margin:0 auto 13px}.home-hero h1{margin:0;font-size:clamp(35px,9vw,43px)}.hero-divider{margin:13px auto 0}.home-status{margin-top:13px}.home-schedule{justify-content:center;margin:10px 0 0}.actions{display:flex;flex:1 0 auto;flex-direction:column;justify-content:flex-start;gap:clamp(8px,1.2vh,12px);padding:12px 12px 20px}.action-main.image-card{margin:0}.service-grid{gap:clamp(8px,1.2vh,12px) 9px}.video-card.image-card{margin-top:0}.app-nav{left:0;right:0;width:100%;transform:none}}
+@media(max-width:700px), (max-resolution:1dppx) and (max-width:900px){.home-shell{display:flex;height:calc(100dvh - clamp(48px,14.61vw,150px) - env(safe-area-inset-bottom,0px));min-height:0;padding-bottom:0;flex-direction:column}.home-shell:before{background:linear-gradient(180deg,#08090912 0%,#0809091e 48%,#0809099c 64%,#080909a8 100%)}.home-hero{--hero-art-height:38.5vw;flex:0 0 auto;min-height:clamp(340px,42dvh,410px);justify-content:center;padding:12px 13px 18px;background:url('/assets/barbearia-ambiente-fundo.webp') center 38%/cover no-repeat}.brand-logo{width:min(64%,390px);height:clamp(170px,20dvh,195px);margin:0 auto 13px}.home-hero h1{margin:0;font-size:clamp(35px,9vw,43px)}.hero-divider{margin:13px auto 0}.home-status{margin-top:13px}.home-schedule{justify-content:center;margin:10px 0 0}.actions{display:flex;flex:1 0 auto;flex-direction:column;justify-content:flex-start;gap:clamp(8px,1.2vh,12px);padding:12px 12px 20px}.action-main.image-card{margin:0}.service-grid{gap:clamp(8px,1.2vh,12px) 9px}.video-card.image-card{margin-top:0}.app-nav{left:0;right:0;width:100%;transform:none}}
 @media(prefers-reduced-motion:reduce){.action.image-card>img{transition:none}}
 
 /* Navegação mobile alinhada à barra das páginas internas. */
@@ -234,15 +234,15 @@ nav.app-nav .app-nav-item svg{width:22px;height:22px;flex:none;fill:none;stroke:
 nav.app-nav .app-nav-item.services-label,nav.app-nav .services-label{white-space:pre-line;font-size:8px;line-height:1}
 nav.app-nav .app-nav-item:focus-visible{outline:2px solid #f0cf83;outline-offset:-2px}
 @media(min-width:701px){nav.app-nav{height:clamp(48px,14.61vw,150px);padding:12px 25px 8px}nav.app-nav .app-nav-item{font-size:15px}nav.app-nav .app-nav-item svg{width:38px;height:38px}nav.app-nav .services-label{font-size:12px}}
-@media(max-width:700px){nav.app-nav{left:0;right:0;width:100%;transform:none}}
+@media(max-width:700px), (max-resolution:1dppx) and (max-width:900px){nav.app-nav{left:0;right:0;width:100%;transform:none}}
 
 /* No PWA, o espaço vertical extra é distribuído entre os acessos, sem vão no rodapé. */
-@media(max-width:700px){
+@media(max-width:700px), (max-resolution:1dppx) and (max-width:900px){
   .actions{justify-content:space-evenly;gap:clamp(8px,1.2vh,12px);padding-bottom:8px}
 }
 
 /* PWA em janelas com escala alta: mantém o fluxo vertical e ocupa a altura útil. */
-@media (display-mode: standalone) and (min-width: 701px) and (max-width: 900px) {
+@media (display-mode: standalone) and (min-width: 701px) and (max-width: 900px), (max-resolution:1dppx) and (min-width:701px) and (max-width:900px) {
   .home-shell{display:flex;height:calc(100dvh - clamp(48px,14.61vw,150px) - env(safe-area-inset-bottom,0px));min-height:0;padding-bottom:0;overflow-y:auto;overscroll-behavior-y:contain;flex-direction:column}
   .home-hero{flex:0 0 auto;min-height:610px;justify-content:center}
   .actions{display:flex;flex:1 0 auto;flex-direction:column;justify-content:space-evenly;gap:clamp(8px,1.2vh,12px);padding:12px 12px 8px}
