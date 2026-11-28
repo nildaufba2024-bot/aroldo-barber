@@ -63,12 +63,6 @@
   document.getElementById('v2-more-open').addEventListener('click', () => dialog.showModal());
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  if (page !== 'cortes' && !document.querySelector('.preview-ribbon')) {
-    const ribbon = document.createElement('div');
-    ribbon.className = 'v2-preview-banner';
-    ribbon.textContent = 'PRÉVIA LOCAL · SEM PUBLICAÇÃO';
-    document.body.prepend(ribbon);
-  }
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   }
