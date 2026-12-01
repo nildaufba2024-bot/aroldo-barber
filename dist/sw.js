@@ -1,7 +1,7 @@
 const CACHE_PREFIX = 'aroldo-barber-';
-const CACHE_NAME = `${CACHE_PREFIX}v148-mobile-density-stable`;
-const MEDIA_CACHE = `${CACHE_PREFIX}v148-mobile-density-stable-media`;
-const DATA_CACHE = `${CACHE_PREFIX}v148-mobile-density-stable-public-data`;
+const CACHE_NAME = `${CACHE_PREFIX}v149-google-reviews`;
+const MEDIA_CACHE = `${CACHE_PREFIX}v149-google-reviews-media`;
+const DATA_CACHE = `${CACHE_PREFIX}v149-google-reviews-public-data`;
 const MAX_MEDIA_ENTRIES = 48;
 const APP_SHELL = './index.html';
 const PRECACHE = [
@@ -12,6 +12,8 @@ const PRECACHE = [
   './aroldo-home.css',
   './aroldo-home.js',
   './commercial-public.js',
+  './google-reviews.css',
+  './google-reviews.js',
   './catalogo.html',
   './servicos.html',
   './servicos-interativo.css',

@@ -1,0 +1,38 @@
+.google-review-fab{
+  position:fixed;
+  z-index:89;
+  right:calc(12px + env(safe-area-inset-right,0px));
+  bottom:calc(max(var(--google-review-nav-offset,0px),env(safe-area-inset-bottom,0px)) + 12px);
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:32px minmax(0,1fr);
+  align-items:center;
+  gap:10px;
+  width:min(230px,calc(100vw - 24px - env(safe-area-inset-right,0px) - env(safe-area-inset-left,0px)));
+  min-height:72px;
+  padding:9px 12px;
+  border:1px solid #b68c48;
+  border-radius:16px;
+  background:linear-gradient(145deg,#1d1b17 0%,#0c0d0d 75%,#080909 100%);
+  box-shadow:inset 0 1px 0 #f7d99425,0 0 14px #d8a54a35,0 8px 24px #000b;
+  color:#f9f3e6;
+  font-family:"DM Sans",Arial,sans-serif;
+  line-height:1.2;
+  text-align:left;
+  text-decoration:none;
+  -webkit-tap-highlight-color:#f0c85a44;
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.google-review-fab:hover{border-color:#f0cf83;box-shadow:inset 0 1px 0 #f7d99435,0 0 18px #d8a54a60,0 10px 26px #000c;transform:translateY(-2px)}
+.google-review-fab:focus-visible{outline:3px solid #ffe18a;outline-offset:3px}
+.google-review-logo{display:block;width:32px;height:32px;flex:none}
+.google-review-copy{display:flex;min-width:0;flex-direction:column;gap:2px}
+.google-review-stars{color:#e6bb5b;font-size:12px;letter-spacing:2px;line-height:1}
+.google-review-copy strong{font-size:15px;font-weight:800;letter-spacing:.075em;line-height:1.1}
+.google-review-copy>span:last-child{color:#e4d9c7;font-size:12px;line-height:1.2}
+@media(max-width:480px){.google-review-fab{right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(max(var(--google-review-nav-offset,0px),env(safe-area-inset-bottom,0px)) + 10px)}}
+/* O espaço adicional permite rolar os últimos cartões para cima do botão. */
+body[data-page]:has(.google-review-fab){padding-bottom:96px}
+@media(max-width:900px){body.v2-dock-on:has(.google-review-fab){padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))!important}}
+@media(max-width:700px), (max-resolution:1dppx) and (max-width:900px){body:has(.google-review-fab) .home-shell{padding-bottom:96px!important}}
+@media(prefers-reduced-motion:reduce){.google-review-fab{transition:none}.google-review-fab:hover{transform:none}}
