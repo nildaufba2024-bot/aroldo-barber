@@ -26,7 +26,13 @@
   if (homeActions) {
     link.classList.add('google-review-home');
     link.querySelector('.google-review-copy strong').innerHTML = '<span>AVALIE-NOS</span> NO GOOGLE';
-    link.insertAdjacentHTML('beforeend', '<svg class="google-review-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 3 9 9-9 9"/></svg>');
+    const logo = link.querySelector('.google-review-logo');
+    const logoTile = document.createElement('span');
+    logoTile.className = 'google-review-logo-tile';
+    logo.replaceWith(logoTile);
+    logoTile.append(logo);
+    link.insertAdjacentHTML('afterbegin', '<span class="google-review-sparks" aria-hidden="true"><i></i><i></i><i></i></span><span class="google-review-sheen" aria-hidden="true"></span>');
+    link.insertAdjacentHTML('beforeend', '<span class="google-review-arrow" aria-hidden="true"><svg class="google-review-chevron" viewBox="0 0 24 24" focusable="false"><path d="m8 3 9 9-9 9"/></svg></span>');
     homeActions.append(link);
     return;
   }
