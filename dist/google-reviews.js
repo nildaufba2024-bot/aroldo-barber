@@ -3,6 +3,7 @@
   // Para trocar o destino, edite somente esta constante.
   const GOOGLE_REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJ05Wkr-zwEQcRleLh29S1lPI';
 
+  const homeActions = document.querySelector('.home-shell .actions');
   const link = document.createElement('a');
   link.className = 'google-review-fab';
   link.href = GOOGLE_REVIEW_URL;
@@ -21,6 +22,15 @@
       <strong>AVALIE-NOS</strong>
       <span>Sua opinião é importante!</span>
     </span>`;
+
+  if (homeActions) {
+    link.classList.add('google-review-home');
+    link.querySelector('.google-review-copy strong').innerHTML = '<span>AVALIE-NOS</span> NO GOOGLE';
+    link.insertAdjacentHTML('beforeend', '<svg class="google-review-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 3 9 9-9 9"/></svg>');
+    homeActions.append(link);
+    return;
+  }
+
   document.body.append(link);
 
   const navs = [...document.querySelectorAll('.app-nav, .v2-dock, .app-bottom-nav')];
